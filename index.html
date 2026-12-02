@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De AI-assisted a AI-native</title>
+<meta name="description" content="Nuestra estrategia para transformar empresas con una arquitectura de IA completa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #e4ddd2;
+    --teal: #0f766e;
+    --teal-soft: #d5efe9;
+    --coral: #e2583e;
+    --coral-soft: #fbe1da;
+    --amber: #d99a1e;
+    --amber-soft: #fbefd2;
+    --indigo: #4338ca;
+    --indigo-soft: #e2e1fb;
+    --grey-soft: #eceae6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 Inter, system-ui, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  header.hero {
+    background: linear-gradient(135deg, #0f766e 0%, #134e4a 55%, #1d2433 100%);
+    color: #fff;
+    padding: 72px 0 64px;
+  }
+  .kicker {
+    text-transform: uppercase; letter-spacing: .14em; font-size: 13px;
+    font-weight: 600; opacity: .8; margin: 0 0 12px;
+  }
+  h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.15; }
+  h1 { font-size: clamp(34px, 6vw, 54px); margin: 0 0 18px; }
+  .hero p.lead { font-size: 20px; max-width: 640px; margin: 0; opacity: .92; }
+  .quote {
+    margin-top: 32px; display: inline-block;
+    background: rgba(255,255,255,.12); border-left: 4px solid var(--amber);
+    padding: 12px 18px; border-radius: 6px; font-weight: 500;
+  }
+  section { padding: 56px 0 8px; }
+  h2 { font-size: clamp(26px, 4vw, 34px); margin: 0 0 8px; }
+  .num {
+    display: inline-block; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--teal); background: var(--teal-soft); border-radius: 99px;
+    padding: 3px 12px; margin-bottom: 12px; letter-spacing: .05em;
+  }
+  p.sub { color: var(--muted); margin: 0 0 24px; font-size: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; margin: 20px 0; break-inside: avoid;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid2 .card { margin: 0; }
+  @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; border-radius: 6px; padding: 3px 10px; margin-bottom: 10px;
+  }
+  .tag.coral { background: var(--coral-soft); color: #a63a24; }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); }
+  .tag.indigo { background: var(--indigo-soft); color: var(--indigo); }
+  .tag.amber { background: var(--amber-soft); color: #8a5c00; }
+  .card h3 { margin: 0 0 8px; font-size: 20px; }
+  .card p { margin: 0; color: var(--muted); }
+  ul.clean { margin: 0; padding-left: 20px; }
+  ul.clean li { margin: 6px 0; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: Inter, system-ui, sans-serif; }
+  .figure { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 20px 0; break-inside: avoid; }
+  .caption { font-size: 14px; color: var(--muted); margin-top: 10px; text-align: center; }
+  .callout {
+    background: var(--amber-soft); border-left: 5px solid var(--amber);
+    border-radius: 10px; padding: 18px 22px; margin: 24px 0; break-inside: avoid;
+  }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li {
+    counter-increment: s; position: relative; padding: 14px 16px 14px 60px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 10px 0;
+    break-inside: avoid;
+  }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 16px; top: 13px;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff;
+    display: grid; place-items: center; font-weight: 600; font-size: 15px;
+  }
+  footer { padding: 56px 0 64px; color: var(--muted); font-size: 14px; text-align: center; }
+  @media print {
+    body { font-size: 14px; background: #fff; }
+    header.hero { padding: 40px 0; }
+    section { padding: 28px 0 0; break-inside: auto; }
+    h2 { break-after: avoid; }
+    .pb { break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Nuestra estrategia</p>
+    <h1>De usar la IA a ser una empresa AI-native</h1>
+    <p class="lead">Cómo acompañamos a las empresas a dejar de agregar herramientas sueltas y a construir una arquitectura de IA completa para todo el negocio.</p>
+    <div class="quote">No vendemos sistemas. Vendemos arquitectura.</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section>
+  <span class="num">01 · La idea central</span>
+  <h2>Dos maneras de usar la IA</h2>
+  <p class="sub">Hoy casi todas las empresas están en la primera. Nosotros las llevamos a la segunda.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 820 360" role="img" aria-label="Comparación entre empresa AI-assisted y AI-native">
+      <!-- left panel -->
+      <rect x="10" y="10" width="390" height="340" rx="16" fill="#fbe1da"/>
+      <text x="205" y="44" text-anchor="middle" font-size="18" font-weight="700" fill="#a63a24">AI-assisted</text>
+      <text x="205" y="66" text-anchor="middle" font-size="13" fill="#5b6475">Herramientas sueltas encima del negocio</text>
+      <rect x="60" y="250" width="290" height="60" rx="10" fill="#fff" stroke="#e2583e" stroke-width="2"/>
+      <text x="205" y="286" text-anchor="middle" font-size="15" font-weight="600" fill="#1d2433">El negocio de siempre</text>
+      <g font-size="12" font-weight="600" fill="#1d2433" text-anchor="middle">
+        <rect x="45" y="100" width="100" height="38" rx="8" fill="#fff" stroke="#e2583e"/><text x="95" y="124">ChatGPT</text>
+        <rect x="165" y="140" width="110" height="38" rx="8" fill="#fff" stroke="#e2583e"/><text x="220" y="164">Automatización</text>
+        <rect x="290" y="96" width="90" height="38" rx="8" fill="#fff" stroke="#e2583e"/><text x="335" y="120">CRM</text>
+        <rect x="70" y="180" width="90" height="38" rx="8" fill="#fff" stroke="#e2583e"/><text x="115" y="204">Chatbot</text>
+        <rect x="285" y="185" width="95" height="38" rx="8" fill="#fff" stroke="#e2583e"/><text x="332" y="209">Otra app</text>
+      </g>
+      <g stroke="#e2583e" stroke-width="2" stroke-dasharray="4 5" fill="none">
+        <path d="M145 119 L165 152"/><path d="M290 118 L275 150"/>
+      </g>
+      <text x="205" y="336" text-anchor="middle" font-size="12" fill="#a63a24">Las piezas no se hablan entre sí</text>
+
+      <!-- right panel -->
+      <rect x="420" y="10" width="390" height="340" rx="16" fill="#d5efe9"/>
+      <text x="615" y="44" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">AI-native</text>
+      <text x="615" y="66" text-anchor="middle" font-size="13" fill="#5b6475">La empresa pensada desde la base con IA</text>
+      <g font-size="14" font-weight="600" text-anchor="middle">
+        <rect x="460" y="92" width="310" height="46" rx="10" fill="#0f766e"/><text x="615" y="120" fill="#fff">Estrategia y decisiones</text>
+        <rect x="460" y="146" width="310" height="46" rx="10" fill="#14958a"/><text x="615" y="174" fill="#fff">Agentes de IA y personas</text>
+        <rect x="460" y="200" width="310" height="46" rx="10" fill="#3fb3a6"/><text x="615" y="228" fill="#fff">Procesos y herramientas conectados</text>
+        <rect x="460" y="254" width="310" height="46" rx="10" fill="#8fd3c9"/><text x="615" y="282" fill="#134e4a">Datos y conocimiento de la empresa</text>
+      </g>
+      <text x="615" y="336" text-anchor="middle" font-size="12" fill="#0f766e">Una sola arquitectura, todo conectado</text>
+    </svg>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag coral">AI-assisted</span>
+      <h3>La IA como ayuda</h3>
+      <p>Alguien usa ChatGPT para un correo, otro automatiza una tarea, se agrega una herramienta por acá y otra por allá. El negocio sigue funcionando igual que antes, con un poco de IA encima.</p>
+    </div>
+    <div class="card">
+      <span class="tag teal">AI-native</span>
+      <h3>La IA en la base</h3>
+      <p>La empresa se reorganiza para funcionar con IA: cómo circula la información, quién decide qué, qué hacen los agentes y qué sigue haciendo la gente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <span class="num">02 · Nuestro diferencial</span>
+  <h2>Arquitectura, no sistemas</h2>
+  <p class="sub">Hay muchísima gente que arma automatizaciones. Muy poca diseña la arquitectura completa de una empresa.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag coral">Mejorar sistemas</span>
+      <h3>Un problema a la vez</h3>
+      <ul class="clean">
+        <li>Un flujo de ventas, un CRM, una automatización.</li>
+        <li>Cada mejora es útil, pero queda aislada.</li>
+        <li>La empresa no cambia de verdad.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag teal">Diseñar la arquitectura</span>
+      <h3>El negocio entero</h3>
+      <ul class="clean">
+        <li>Una visión global y sistémica.</li>
+        <li>Cada pieza construida encaja en un plan.</li>
+        <li>Así la empresa se vuelve AI-native.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <span class="num">03 · Qué transformamos</span>
+  <h2>Dos niveles de transformación</h2>
+  <p class="sub">La empresa y la persona que la dirige.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 820 230" role="img" aria-label="Dos niveles: el sistema de la empresa y el dueño del negocio">
+      <circle cx="410" cy="115" r="62" fill="#1d2433"/>
+      <text x="410" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Empresa</text>
+      <text x="410" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">AI-native</text>
+      <rect x="20" y="45" width="280" height="140" rx="16" fill="#e2e1fb"/>
+      <text x="160" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#4338ca">1. El sistema</text>
+      <text x="160" y="116" text-anchor="middle" font-size="13" fill="#1d2433">Procesos, datos y herramientas</text>
+      <text x="160" y="136" text-anchor="middle" font-size="13" fill="#1d2433">reorganizados alrededor de la IA</text>
+      <rect x="520" y="45" width="280" height="140" rx="16" fill="#fbefd2"/>
+      <text x="660" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#8a5c00">2. El dueño</text>
+      <text x="660" y="116" text-anchor="middle" font-size="13" fill="#1d2433">Un asistente que lo saca</text>
+      <text x="660" y="136" text-anchor="middle" font-size="13" fill="#1d2433">de la operación diaria</text>
+      <path d="M300 115 L344 115" stroke="#4338ca" stroke-width="3" marker-end="url(#a1)"/>
+      <path d="M520 115 L476 115" stroke="#d99a1e" stroke-width="3" marker-end="url(#a2)"/>
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4338ca"/></marker>
+        <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#d99a1e"/></marker>
+      </defs>
+    </svg>
+    <p class="caption">Muchos fundadores están agotados y son el cuello de botella de su propia empresa.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="pb">
+  <span class="num">04 · Nuestro rol</span>
+  <h2>Consultoría estratégica primero</h2>
+  <p class="sub">No llegamos a ejecutar una lista de tareas. Definimos hacia dónde va la empresa con la IA.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 820 200" role="img" aria-label="De la estrategia a la construcción">
+      <defs>
+        <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5b6475"/></marker>
+      </defs>
+      <g text-anchor="middle">
+        <rect x="10" y="40" width="240" height="120" rx="16" fill="#0f766e"/>
+        <text x="130" y="88" font-size="18" font-weight="700" fill="#fff">Estrategia</text>
+        <text x="130" y="114" font-size="13" fill="#d5efe9">Hacia dónde ir con la IA</text>
+        <rect x="290" y="40" width="240" height="120" rx="16" fill="#4338ca"/>
+        <text x="410" y="88" font-size="18" font-weight="700" fill="#fff">Prioridades</text>
+        <text x="410" y="114" font-size="13" fill="#e2e1fb">Qué construir y en qué orden</text>
+        <rect x="570" y="40" width="240" height="120" rx="16" fill="#d99a1e"/>
+        <text x="690" y="88" font-size="18" font-weight="700" fill="#fff">Construcción</text>
+        <text x="690" y="114" font-size="13" fill="#fff">Al servicio de la estrategia</text>
+      </g>
+      <path d="M252 100 L284 100" stroke="#5b6475" stroke-width="3" marker-end="url(#a3)"/>
+      <path d="M532 100 L564 100" stroke="#5b6475" stroke-width="3" marker-end="url(#a3)"/>
+    </svg>
+    <p class="caption">A medida que crezca la demanda, nosotros llevamos la estrategia y sumamos implementadores para la parte técnica.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <span class="num">05 · Cómo trabajamos</span>
+  <h2>Por resultados, no por horas</h2>
+  <p class="sub">Con los agentes de IA, el tiempo ya no mide el valor. Hablamos de entregables concretos.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 820 340" role="img" aria-label="Ciclo mensual de trabajo y revisión trimestral">
+      <defs>
+        <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker>
+      </defs>
+      <circle cx="300" cy="170" r="118" fill="none" stroke="#d5efe9" stroke-width="26"/>
+      <text x="300" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Ciclo</text>
+      <text x="300" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">mensual</text>
+      <g font-size="13" font-weight="600" text-anchor="middle">
+        <rect x="200" y="18" width="200" height="54" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+        <text x="300" y="41" fill="#1d2433">1. El cliente cuenta</text><text x="300" y="59" fill="#5b6475" font-weight="400">sus ideas (nota de voz)</text>
+        <rect x="390" y="142" width="180" height="54" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+        <text x="480" y="165" fill="#1d2433">2. Llamada de</text><text x="480" y="183" fill="#5b6475" font-weight="400">estrategia (30 min)</text>
+        <rect x="200" y="268" width="200" height="54" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+        <text x="300" y="291" fill="#1d2433">3. Plan con prioridades</text><text x="300" y="309" fill="#5b6475" font-weight="400">y entregables del mes</text>
+        <rect x="30" y="142" width="180" height="54" rx="12" fill="#fff" stroke="#0f766e" stroke-width="2"/>
+        <text x="120" y="165" fill="#1d2433">4. Construimos</text><text x="120" y="183" fill="#5b6475" font-weight="400">y entregamos</text>
+      </g>
+      <path d="M400 60 Q470 90 480 136" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#a4)"/>
+      <path d="M480 200 Q470 250 404 284" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#a4)"/>
+      <path d="M200 290 Q130 260 122 202" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#a4)"/>
+      <path d="M120 138 Q130 80 196 52" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#a4)"/>
+      <rect x="610" y="100" width="200" height="140" rx="16" fill="#fbefd2"/>
+      <text x="710" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#8a5c00">Cada trimestre</text>
+      <text x="710" y="168" text-anchor="middle" font-size="13" fill="#1d2433">Revisión estratégica</text>
+      <text x="710" y="188" text-anchor="middle" font-size="13" fill="#1d2433">de 1 hora, con el valor</text>
+      <text x="710" y="208" text-anchor="middle" font-size="13" fill="#1d2433">de todo lo construido</text>
+      <path d="M580 170 L604 170" stroke="#d99a1e" stroke-width="3" stroke-dasharray="5 4"/>
+    </svg>
+  </div>
+
+  <div class="callout">
+    <strong>Una oferta posible a futuro:</strong> entregarle a la empresa toda su arquitectura de IA ya instalada, en su propia máquina, con su propia base de conocimiento.
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="pb">
+  <span class="num">06 · Mercado</span>
+  <h2>A quién apuntamos y por qué ahora</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag indigo">El cliente ideal</span>
+      <h3>Empresas de 1 a 10 millones de dólares</h3>
+      <p>Lo bastante grandes para necesitar una arquitectura, lo bastante chicas para transformarse rápido.</p>
+    </div>
+    <div class="card">
+      <span class="tag amber">El momento</span>
+      <h3>El concepto AI-native está llegando</h3>
+      <p>Un libro del círculo de Dan Sullivan (Strategic Coach) plantea justo esto: construir una arquitectura de IA en lugar de solo optimizar sistemas, para empresas de ese tamaño. Si nos posicionamos ya, llegamos antes que los demás, como pasó con <em>10x Is Easier Than 2x</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <span class="num">07 · Cómo nos hacemos conocer</span>
+  <h2>Del contenido al cliente</h2>
+  <p class="sub">Primero damos valor, después llega la conversación.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 820 300" role="img" aria-label="Embudo de captación">
+      <g text-anchor="middle">
+        <path d="M60 20 L760 20 L700 90 L120 90 Z" fill="#0f766e"/>
+        <text x="410" y="52" font-size="16" font-weight="700" fill="#fff">Charlas en eventos</text>
+        <text x="410" y="74" font-size="13" fill="#d5efe9">El paso de AI-assisted a AI-native</text>
+        <path d="M125 100 L695 100 L640 170 L180 170 Z" fill="#4338ca"/>
+        <text x="410" y="132" font-size="16" font-weight="700" fill="#fff">Casos de éxito en video y podcast</text>
+        <text x="410" y="154" font-size="13" fill="#e2e1fb">Con el fundador y con los equipos que usan las herramientas</text>
+        <path d="M185 180 L635 180 L585 250 L235 250 Z" fill="#d99a1e"/>
+        <text x="410" y="212" font-size="16" font-weight="700" fill="#fff">Presentaciones por los clientes</text>
+        <text x="410" y="234" font-size="13" fill="#fff">Una mini auditoría o evaluación de IA gratuita</text>
+        <rect x="300" y="258" width="220" height="36" rx="18" fill="#e2583e"/>
+        <text x="410" y="282" font-size="15" font-weight="700" fill="#fff">Nuevo cliente</text>
+      </g>
+    </svg>
+  </div>
+
+  <ol class="steps">
+    <li><strong>Charlas:</strong> subir a escenarios con el mensaje de arquitectura y AI-native.</li>
+    <li><strong>Casos de éxito:</strong> entrevistas largas, en video y en podcast, que el cliente puede reenviar.</li>
+    <li><strong>Presentaciones:</strong> en vez de un pitch, cada contacto recibe algo útil para su propia empresa.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">De AI-assisted a AI-native · Diciembre 2026</div>
+</footer>
+
+</body>
+</html>
